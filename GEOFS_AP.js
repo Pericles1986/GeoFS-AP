@@ -368,9 +368,13 @@ function control_speed(asked_speed) {
         if (AP_Climb) {
             if (alti_error > 0) {
                 controls.throttle = 1
+				controls.throttle1 = 1
+				controls.throttle2 = 1
             }
             if (alti_error < 0) {
                 controls.throttle = 0
+				controls.throttle1 = 0
+				controls.throttle2 = 0
             }
         } else {
 
@@ -384,6 +388,9 @@ function control_speed(asked_speed) {
                 tprev_err = terr
 
                 controls.throttle = Math.max(0, tCP + tCI + tCD)
+				controls.throttle1 = Math.max(0, tCP + tCI + tCD)
+				controls.throttle2 = Math.max(0, tCP + tCI + tCD)
+			
         }
 }
 
@@ -689,6 +696,8 @@ function control_land() {
 		tgt_vs = 0
 
 		controls.throttle = 0
+		controls.throttle1 = 0
+		controls.throttle2 = 0
 		
 		rwy_track()
 		// control_vspeed()
@@ -718,6 +727,8 @@ function control_land() {
 		} else {
 			controls.brakes = 1
 			controls.throttle = 0
+			controls.throttle2 = 0
+			controls.throttle1 = 0
 			toggle_Land()
 			toggle_NAV()
 			tgt_roll = 0
