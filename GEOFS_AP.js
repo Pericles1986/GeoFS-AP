@@ -1010,7 +1010,7 @@ function toggle_AP() {
         geofs.aircraft.instance.controllers.roll.recenter=false
         AP_is_ON = 1
             AP_Pitch_roll();
-        apctl.style.display = "BLOCK"
+        apctl.style.display = "block"
 
     }
 }
@@ -1193,7 +1193,8 @@ function toggle_Land() {
 
 }
 
-pub = document.getElementsByClassName("geofs-adbanner")
-pub[0].style.display = "none"
+
 apctl = document.getElementsByClassName("geofs-autopilot-controls")[0]
 apctl.style.display = "block"
+pub = document.getElementsByClassName("geofs-adbanner")
+pub[0].style.display = "none"
