@@ -822,7 +822,7 @@ function AP_Pitch_roll() {
 		
 //		 KTAS = KIAS *(1+2/100*alt/1000)
 		altitude = geofs.animation.values.altitude
-		kias=speed/(1+2/100*altitude/1000)
+		kias=geofs.animation.values.kias
 		pspd.innerHTML="SPEED " + Math.round(kias)
 		ppitch.style.top=(50-50*controls.rawPitch)+"%"
 		
