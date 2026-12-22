@@ -120,7 +120,7 @@ function control_roll(asked_roll) {
 
     roll = geofs.animation.values.aroll
 	if (takeoff){asked_roll=Math.max(-10,Math.min(10,asked_roll))}
-	prol.innerHTML = "ROLL " + Math.round(asked_roll*10)/10;
+	prol.textContent = "ROLL " + Math.round(asked_roll*10)/10;
         err = asked_roll + roll
 
         CP = Kp * err
@@ -162,7 +162,7 @@ function control_vspeed_old() {
 	
 	vs_error = tgt_vs - vspeed
 	
-	pvs.innerHTML = "VS " + Math.round( (tgt_vs)) 
+	pvs.textContent = "VS " + Math.round( (tgt_vs)) 
 	
 	v_acc_limit=vs_error*k_v_acc_limit
 	vsCA=0
@@ -203,7 +203,7 @@ function control_vspeed_old() {
         cCI = pitch
         control_pitch(vs_pitch)
         vs_prev_error = vs_error
-        pp.innerHTML = "PITCH " + Math.round(100 * (vs_pitch)) / 100
+        pp.textContent = "PITCH " + Math.round(100 * (vs_pitch)) / 100
 }
 
 vc=2000
@@ -212,7 +212,7 @@ tgtjk=2000
 ampli_vs=.0005
 damp=.00000001
 function control_vspeed() {
-	pvs.innerHTML = "VS " + Math.round( (tgt_vs)) 
+	pvs.textContent = "VS " + Math.round( (tgt_vs)) 
 	vspeed = geofs.animation.values.verticalSpeed
 	v_acc=(vspeed-old_vspeed)/dt
 	old_vspeed=vspeed
@@ -238,7 +238,7 @@ function control_vspeed() {
 	if (Math.abs(acc_error)>500){
 		
 		controls.rawPitch+=.001*Math.sign(acc_error)*mach_factor*Math.abs(acc_error)/500
-		pvs.innerHTML = "VS " + Math.round( (tgt_vs)) +"A"
+		pvs.textContent = "VS " + Math.round( (tgt_vs)) +"A"
 		
 	}
 	
@@ -246,7 +246,7 @@ function control_vspeed() {
 	// if (Math.abs(vs_error)>550 )//&& Math.sign(vs_error*v_acc)<0)
 	// {
 		// controls.rawPitch+=0.001*Math.sign(vs_error)*mach_factor
-			// pvs.innerHTML = "VS " + Math.round( (tgt_vs)) +"*"
+			// pvs.textContent = "VS " + Math.round( (tgt_vs)) +"*"
 
 	// }
 	//controls.rawPitch+=vs_error/kvwindup
@@ -500,7 +500,7 @@ function control_pitch_old(ask_pitch) {
 
     }
 
-    pp.innerHTML = "PITCH " +Math.round(10 * (ask_pitch))/10 +"|"+ Math.round(100 * (cmd_pitch))  + "%"
+    pp.textContent = "PITCH " +Math.round(10 * (ask_pitch))/10 +"|"+ Math.round(100 * (cmd_pitch))  + "%"
 
 }
 
@@ -523,13 +523,13 @@ function control_pitch_old2(ask_pitch) {
 	if (gload>maxg)
 	{
 		controls.rawPitch-=.01
-		pp.innerHTML = "PITCH " +Math.round(10 * ask_pitch)/10 + "G" // glimit
+		pp.textContent = "PITCH " +Math.round(10 * ask_pitch)/10 + "G" // glimit
 
 	}
 	else if (gload<ming)
 	{
 		controls.rawPitch+=.01*mach_factor
-		pp.innerHTML = "PITCH " +Math.round(10 * ask_pitch)/10 + "G"
+		pp.textContent = "PITCH " +Math.round(10 * ask_pitch)/10 + "G"
 
 	}
 	else if (Math.abs(vpitch/vpitch_limit)>1)
@@ -544,7 +544,7 @@ function control_pitch_old2(ask_pitch) {
 			controls.rawPitch+=.01*Math.sign(vpitch)*mach_factor*Math.abs(vpitch/vpitch_limit)
 		}
 		
-		pp.innerHTML = "PITCH " +Math.round(10 * ask_pitch)/10 + "V" // pitch rate limit
+		pp.textContent = "PITCH " +Math.round(10 * ask_pitch)/10 + "V" // pitch rate limit
 
 	}
 	else
@@ -552,12 +552,12 @@ function control_pitch_old2(ask_pitch) {
 		if (Math.abs(pitch_err)>2){
 			
 			controls.rawPitch+=.005*Math.sign(pitch_err)*mach_factor
-			pp.innerHTML = "PITCH " +Math.round(10 * ask_pitch)/10 + "S" //smooth or normal mode
+			pp.textContent = "PITCH " +Math.round(10 * ask_pitch)/10 + "S" //smooth or normal mode
 			
 			if (pitch_err*vpitch>=0)
 			{
 				controls.rawPitch+=.05*Math.sign(pitch_err)*mach_factor
-				pp.innerHTML = "PITCH " +Math.round(10 * ask_pitch)/10 + "L" // runaway 
+				pp.textContent = "PITCH " +Math.round(10 * ask_pitch)/10 + "L" // runaway 
 			
 			}
 		
@@ -569,7 +569,7 @@ function control_pitch_old2(ask_pitch) {
 			if (Math.abs(vpitch)>1.5)
 			{
 				controls.rawPitch+=.01*Math.sign(vpitch)*mach_factor
-				pp.innerHTML = "PITCH " +Math.round(10 * ask_pitch)/10 + "N" //normal
+				pp.textContent = "PITCH " +Math.round(10 * ask_pitch)/10 + "N" //normal
 				
 			}
 		}
@@ -636,7 +636,7 @@ function control_nav() {
         nCI += (delta+d_delta/dt*10) * nki
         nCI = Math.max(-20, Math.min(20, nCI))
         delta = Math.max(-30, Math.min(30, nKp * (delta+d_delta/dt*10)))
-	pnav.innerHTML= "NAV " + (delta + obs + nCI);
+	pnav.textContent= "NAV " + (delta + obs + nCI);
         control_heading(delta + obs + nCI)
 }
 
@@ -665,8 +665,8 @@ function control_gs() {
 	gs_pitch = Math.max(-10, Math.min(10, gsCI + gskp * future_dev))
 	vsCI = gs_pitch
 	control_pitch(gs_pitch)
-	pgs.innerHTML = "GS " + Math.round(100 * (gs_pitch)) / 100
-	pl.innerHTML = "LAND " + Math.round(geofs.animation.values.altitude - geofs.animation.values.groundElevationFeet)
+	pgs.textContent = "GS " + Math.round(100 * (gs_pitch)) / 100
+	pl.textContent = "LAND " + Math.round(geofs.animation.values.altitude - geofs.animation.values.groundElevationFeet)
 	if (geofs.animation.values.altitude - geofs.animation.values.groundElevationFeet < 50 + 9 && speed > 35) {
 	
 
@@ -692,7 +692,7 @@ function control_land() {
 
 
 		if (!AP_Vspeed){toggle_VS()}
-		pl.innerHTML = "LAND " + Math.round(height)+ " FLARE"
+		pl.textContent = "LAND " + Math.round(height)+ " FLARE"
 		tgt_vs = 0
 
 		controls.throttle = 0
@@ -709,7 +709,7 @@ function control_land() {
 	// }
 	// control_vspeed()
 	if (geofs.animation.values.groundContact) {
-		pl.innerHTML = "LAND " + Math.round(height)+ " ROUT"
+		pl.textContent = "LAND " + Math.round(height)+ " ROUT"
 		rwy_track()
 		if (AP_Vspeed){toggle_VS()}
 		control_pitch(0)
@@ -793,10 +793,10 @@ function AP_Pitch_roll() {
 		
 		angle_aoa=geofs.aircraft.instance.angleOfAttackDeg
 	    
-	    pg.innerHTML = "G " + Math.round(100 * (gload)) / 100
+	    pg.textContent = "G " + Math.round(100 * (gload)) / 100
 	    
 	    
-		aoa.innerHTML = "AOA " + Math.round(10 * angle_aoa) / 10
+		aoa.textContent = "AOA " + Math.round(10 * angle_aoa) / 10
 	
 	
 		tgt_alt = geofs.autopilot.values.altitude
@@ -813,18 +813,22 @@ function AP_Pitch_roll() {
 		speed = Math.sqrt(vspeed_kt ** 2 + (Gnd_speed - rel_wind_speed) ** 2) // KTAS
 		fpa= Math.asin(vspeed_kt/(speed+.000001))
 		
-		pfpa.innerHTML = "FPA "+Math.round(fpa*RAD_TO_DEGREES*10)/10;
+		pfpa.textContent = "FPA "+Math.round(fpa*RAD_TO_DEGREES*10)/10;
 		
 		vspeed_ms=vspeed_kt*0.514444
 		alt_acq=Math.max(500,Math.abs(vspeed_ms**2/9.81/2*2*1.5*3.28084))
 		
-		pacq.innerHTML = "ACQ "+Math.round(alt_acq);
+		pacq.textContent = "ACQ "+Math.round(alt_acq);
 		
 //		 KTAS = KIAS *(1+2/100*alt/1000)
 		altitude = geofs.animation.values.altitude
 		kias=geofs.animation.values.kias
-		pspd.innerHTML="SPEED " + Math.round(kias)
-		ppitch.style.top=(50-50*controls.rawPitch)+"%"
+		pspd.textContent="SPEED " + Math.round(kias)
+		//ppitch.style.top=(50-50*controls.rawPitch)+"%"
+		// controls.rawPitch va de -1 à +1
+		// 250px = centre de divpitch (500px / 2)
+		var pitchY = 250 - (250 * controls.rawPitch);
+		ppitch.style.transform = `translateY(${pitchY}px)`;
 		
 		if (AP_G) {
 			control_load_factor(tgt_g)
@@ -926,21 +930,21 @@ var aoa = document.createElement("p");
 var pfpa = document.createElement("p");
 var pacq = document.createElement("p");
 
-pap.innerHTML = "AP";
-pg.innerHTML = "G";
-pp.innerHTML = "PITCH";
-palt.innerHTML = "ALT";
-pvs.innerHTML = "VS";
-pcl.innerHTML = "CLIMB";
-prol.innerHTML = "ROLL";
-phdg.innerHTML = "HDG";
-pnav.innerHTML = "NAV";
-pgs.innerHTML = "GS";
-pl.innerHTML = "LAND";
-pspd.innerHTML = "SPEED";
-aoa.innerHTML = "AOA";
-pfpa.innerHTML = "FPA";
-pacq.innerHTML = "ACQ";
+pap.textContent = "AP";
+pg.textContent = "G";
+pp.textContent = "PITCH";
+palt.textContent = "ALT";
+pvs.textContent = "VS";
+pcl.textContent = "CLIMB";
+prol.textContent = "ROLL";
+phdg.textContent = "HDG";
+pnav.textContent = "NAV";
+pgs.textContent = "GS";
+pl.textContent = "LAND";
+pspd.textContent = "SPEED";
+aoa.textContent = "AOA";
+pfpa.textContent = "FPA";
+pacq.textContent = "ACQ";
 
 var div = document.createElement("div");
 div.style.width = "50px";
@@ -963,8 +967,11 @@ divpitch.style.top = "50px";
 
 
 var ppitch = document.createElement("p");
-ppitch.innerHTML="---"
+ppitch.textContent="---"
 ppitch.style.position="absolute"
+ppitch.style.top = "0px"; // Point de départ fixe
+ppitch.style.margin = "0";
+ppitch.style.willChange = "transform"; // Prépare le GPU
 divpitch.appendChild(ppitch)
 
 
