@@ -308,10 +308,11 @@ function climb() {
     if (alti_error > 0 && terr > 10) {
 
         tgt_vs = 1000
+            if (!AP_Vspeed) {
+                toggle_VS_from_climb()
+            }
 
-            tprev_err = 0
-            control_vspeed()
-            pcl.style.background = "orange";
+            pcl.style.background = "green";
         cCI = pitch
 		min_pitch = -pitch;
 		max_pitch = 25;
@@ -322,8 +323,10 @@ function climb() {
         tgt_vs = -1000
 
             tprev_err = 0
-            control_vspeed()
-            pcl.style.background = "orange";
+            if (!AP_Vspeed) {
+                toggle_VS_from_climb()
+            }
+            pcl.style.background = "green";
         cCI = -pitch
 		min_pitch = -25;
 		max_pitch = 25;
@@ -332,6 +335,9 @@ function climb() {
 	
 	
 	else {
+		         if (AP_Vspeed) {
+                toggle_VS()
+            }
 		if (terr>10  && alti_error < 0 ){  // trop haut et trop lent
 				min_pitch = -25;
 			}
@@ -1091,9 +1097,22 @@ function toggle_VS() {
         AP_G = 0
     }
 }
+function toggle_VS_from_climb() {
+    if (AP_Vspeed) {
+        AP_Vspeed = 0
+
+        pvs.style.background = "";
+    } else {
+
+        vsCI = -pitch
+		pvs.style.background = "orange";
+    
+        AP_Vspeed = true;
+    }
+}
 function toggle_Climb() {
     if (AP_Climb) {
-        AP_Climb = 0
+        AP_Climb = 0;
 
             pcl.style.background = "";
     } else {
@@ -1203,5 +1222,3 @@ function toggle_Land() {
 
 apctl = document.getElementsByClassName("geofs-autopilot-controls")[0]
 apctl.style.display = "block"
-pub = document.getElementsByClassName("geofs-adbanner")
-pub[0].style.display = "none"
